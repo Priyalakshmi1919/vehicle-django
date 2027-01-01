@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - VehicleRent</title>
+    <link rel="stylesheet" href="{% static 'vehiclerent/css/style.css' %}?v=3">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <span class="logo-dot"></span>
+            VehicleRent
+        </a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/vehicles/">Vehicles</a>
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}" class="active">Register</a>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <h2>Create Account</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Register</button>
+        </form>
+
+        <p class="auth-switch">Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Rental Management</title>
+    <link rel="stylesheet" href="{% static 'vehiclerent/css/style.css' %}?v=3">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="{% url 'home' %}" class="logo">
+            <span class="logo-dot"></span>
+            VehicleRent
+        </a>
+        <div class="nav-links">
+            <a href="{% url 'home' %}" class="active">Home</a>
+            <a href="{% url 'vehicles' %}">Vehicles</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'my_bookings' %}">Your Bookings</a>
+                <a href="{% url 'logout' %}" class="nav-logout">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <h1>Vehicle Rental Management</h1>
+    <p>Rent your favourite vehicle with ease.</p>
+
+    <div class="vehicle-container" id="vehicles">
+
+        <div class="vehicle-card">
+            <img src="{% static 'vehiclerent/img/carimg.png' %}" alt="Car">
+            <h3>Cars</h3>
+            <p>Comfortable rides for your journey.</p>
+        </div>
+
+        <div class="vehicle-card">
+            <img src="{% static 'vehiclerent/img/bikeimg.jpg' %}" alt="Bike">
+            <h3>Bikes</h3>
+            <p>Enjoy your ride with our bikes.</p>
+        </div>
+
+        <div class="vehicle-card">
+            <img src="{% static 'vehiclerent/img/scooterimg.avif' %}" alt="Scooter">
+            <h3>Scooters</h3>
+            <p>Easy rides for everyday travel.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

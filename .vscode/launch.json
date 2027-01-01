@@ -1,0 +1,17 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run Django Server",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}\\vehicle django\\vehiclerentalmanagement\\manage.py",
+            "cwd": "${workspaceFolder}\\vehicle django\\vehiclerentalmanagement",
+            "args": [
+                "runserver"
+            ],
+            "django": true,
+            "justMyCode": true
+        }
+    ]
+}
